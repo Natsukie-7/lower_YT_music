@@ -3,10 +3,14 @@ import StyledNavbar from "./desktopNavbar.styled";
 import NounLogoutIcon from "@/components/icons/nounLogoutIcon";
 import tippy, { Props as TippyProps } from "tippy.js";
 import { createEffectOn } from "@/tools/createEffectOn";
+import { useApplication } from "../../application.context";
+import NounAccountIcon from "@/components/icons/nounAccountIcon";
 
 interface DesktopNavbarProps {}
 
 const DesktopNavbar: Component<DesktopNavbarProps> = (props) => {
+  const [app] = useApplication();
+
   return (
     <StyledNavbar>
       <StyledNavbar.NavLink href="/">
@@ -14,6 +18,10 @@ const DesktopNavbar: Component<DesktopNavbarProps> = (props) => {
       </StyledNavbar.NavLink>
 
       <StyledNavbar.NavGroup>
+        <StyledNavbar.NavLink href="/account">
+          <StyledNavbar.NavIcon svg={NounAccountIcon} ref={useTippy(app.user.name)} />
+        </StyledNavbar.NavLink>
+
         <StyledNavbar.NavLink href="/logout">
           <StyledNavbar.NavIcon svg={NounLogoutIcon} ref={useTippy("Sair", LogoutTippyOptions)} />
         </StyledNavbar.NavLink>
@@ -47,7 +55,6 @@ const useTippy =
 
     const tippyInstance = tippy(ref, {
       content: _content(),
-      delay: [0, 0],
       placement: "bottom",
       ..._params(),
     });

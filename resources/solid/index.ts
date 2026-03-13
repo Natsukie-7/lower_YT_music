@@ -12,6 +12,7 @@ tippy.setDefaultProps({
   theme: "app",
   arrow: true,
   delay: [0, 0],
+  duration: [0, 0],
 });
 
 render(() => createComponent(solidJsRouter, {}), root);

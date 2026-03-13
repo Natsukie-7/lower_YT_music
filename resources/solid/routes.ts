@@ -1,20 +1,18 @@
 import { Router, type RouteDefinition } from "@solidjs/router";
-import { createComponent } from "solid-js";
+import { createComponent, lazy } from "solid-js";
 import Authorization from "./components/application/application";
-import Login from "./pages/login/login";
-import Register from "./pages/register/register";
 import System from "./components/system/system";
-import Home from "./pages/home/home";
+
 import Logout from "./system/logout";
 
 const publicRoutes: RouteDefinition[] = [
   {
     path: "/login",
-    component: Login,
+    component: lazy(() => import("./pages/login/login")),
   },
   {
     path: "/register",
-    component: Register,
+    component: lazy(() => import("./pages/register/register")),
   },
   { path: "/logout", component: Logout },
 ];
@@ -23,7 +21,10 @@ const appRoutes: RouteDefinition[] = [
   {
     path: "",
     component: Authorization,
-    children: [{ path: "/", component: Home }],
+    children: [
+      { path: "/", component: lazy(() => import("./pages/home/home")) },
+      { path: "/account", component: lazy(() => import("./pages/account/account")) },
+    ],
   },
 ];
 
