@@ -3,6 +3,7 @@ import { Show, type Component } from "solid-js";
 import { ApplicationContextProvider } from "./application.context";
 import createApplicationServer from "./application.service";
 import { createEffectOn } from "@/tools/createEffectOn";
+import Navbar from "./navbar/navbar";
 
 const Application: Component<RouteSectionProps> = (props) => {
   const navigate = useNavigate();
@@ -39,7 +40,10 @@ const Application: Component<RouteSectionProps> = (props) => {
   return (
     <Show when={localState.user} keyed>
       {(user) => (
-        <ApplicationContextProvider user={user}>{props.children}</ApplicationContextProvider>
+        <ApplicationContextProvider user={user}>
+          <Navbar />
+          {props.children}
+        </ApplicationContextProvider>
       )}
     </Show>
   );

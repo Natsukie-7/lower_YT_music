@@ -1,0 +1,56 @@
+$colors: (
+  blue: (
+    dark: #1d4ed8,
+    default: #2563eb,
+    neutral: #60a5fa,
+    light: #bfdbfe,
+  ),
+
+  green: (
+    dark: #15803d,
+    default: #16a34a,
+    neutral: #4ade80,
+    light: #bbf7d0,
+  ),
+
+  yellow: (
+    dark: #ca8a04,
+    default: #eab308,
+    neutral: #fde047,
+    light: #fef9c3,
+  ),
+
+  red: (
+    dark: #b91c1c,
+    default: #dc2626,
+    neutral: #f87171,
+    light: #fecaca,
+  ),
+
+  gray: (
+    dark: #1f2937,
+    default: #4b5563,
+    neutral: #9ca3af,
+    light: #e5e7eb,
+  ),
+
+  white: (
+    default: #fff,
+  ),
+
+  black: (
+    default: #000,
+  ),
+);
+
+:root {
+  @each $color-name, $variants in $colors {
+    @each $variant, $value in $variants {
+      @if $variant == default {
+        --#{$color-name}: #{$value};
+      } @else {
+        --#{$color-name}-#{$variant}: #{$value};
+      }
+    }
+  }
+}
