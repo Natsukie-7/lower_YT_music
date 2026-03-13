@@ -1,6 +1,6 @@
 import LowerYTMusicBrandIcon from "@/components/icons/lowerYTMusicBrandIcon";
 import { A } from "@solidjs/router";
-import { Component, ComponentProps } from "solid-js";
+import { Component, ComponentProps, splitProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { styled } from "solid-styled-components";
 
@@ -32,15 +32,19 @@ const NavGroup = styled("div")`
   justify-content: flex-end;
 `;
 
-const NavIcon: Component<{ svg: Component<ComponentProps<"svg">> }> = (props) => {
-  const Icon = styled(props.svg)`
+interface NavIconProps extends ComponentProps<"svg"> {
+  svg: Component<ComponentProps<"svg">>;
+}
+const NavIcon: Component<NavIconProps> = (props) => {
+  const [localProps, svgProps] = splitProps(props, ["svg"]);
+  const Icon = styled(localProps.svg)`
     height: 100%;
 
     &:hover {
       fill: var(--gray);
     }
   `;
-  return Dynamic({ component: Icon });
+  return Dynamic({ ...svgProps, component: Icon });
 };
 
 const StyledNavbar = Object.assign(Navbar, { NavLink, NavGroup, NavIcon, Logo });

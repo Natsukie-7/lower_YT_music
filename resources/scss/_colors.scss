@@ -47,9 +47,9 @@ $colors: (
   @each $color-name, $variants in $colors {
     @each $variant, $value in $variants {
       @if $variant == default {
-        --#{$color-name}: #{$value};
+        --#{"" + $color-name}: #{$value};
       } @else {
-        --#{$color-name}-#{$variant}: #{$value};
+        --#{"" + $color-name}-#{$variant}: #{$value};
       }
     }
   }
