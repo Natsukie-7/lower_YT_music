@@ -6,9 +6,9 @@ interface EmailProps extends BasicInputProps {}
 
 const Email: Component<EmailProps> = (props) => {
   return (
-    <StyledBasicInput.InputWrapper>
+    <StyledBasicInput.Wrapper>
       <BasicInput {...props} regex={/[^\w@.+-]/g} />
-    </StyledBasicInput.InputWrapper>
+    </StyledBasicInput.Wrapper>
   );
 };
 

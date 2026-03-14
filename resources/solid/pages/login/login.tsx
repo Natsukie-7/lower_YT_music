@@ -4,52 +4,58 @@ import Input from "../../components/inputs";
 import createSignalAdapter from "../../tools/createSignalAdapter";
 import StyledLogin from "./login.styled";
 import Button, { ClickButtonEvent } from "@/components/button/button";
-import { A, useNavigate } from "@solidjs/router";
+import { useNavigate } from "@solidjs/router";
 import createLoginMutation from "./login.service";
-
-interface LoginProps {}
+import Link from "@/components/application/link/link";
 
 const LoginForm: Component = () => {
   const navigate = useNavigate();
 
   const [form, setForm] = useLoginContext();
-
   const loginMutation = createLoginMutation();
 
   const syncFormInputs = (key: keyof typeof form) =>
     createSignalAdapter<string>(
       () => form[key] ?? "",
-      (value) => {
-        setForm(key, value ?? null);
-      }
+      (value) => setForm(key, value ?? null)
     );
 
   const handleSubmit: ClickButtonEvent = async () => {
-    if (!form.email || !form.password) {
-      return;
-    }
+    if (!form.email || !form.password) return;
 
-    await loginMutation.mutateAsync({ email: form.email, password: form.password });
+    await loginMutation.mutateAsync({
+      email: form.email,
+      password: form.password,
+    });
 
     navigate("/");
   };
 
   return (
     <StyledLogin>
-      <StyledLogin.Title>Faça o seu login</StyledLogin.Title>
+      <StyledLogin.Card>
+        <StyledLogin.Title>Entrar na sua conta</StyledLogin.Title>
 
-      <StyledLogin.Form>
-        <Input.Email label="email" signal={syncFormInputs("email")} />
-        <Input.Password label="senha" signal={syncFormInputs("password")} />
-      </StyledLogin.Form>
+        <StyledLogin.Form>
+          <Input.Email label="Email" signal={syncFormInputs("email")} />
+          <Input.Password label="Senha" signal={syncFormInputs("password")} />
+        </StyledLogin.Form>
 
-      <Button onClick={handleSubmit}>Fazer login</Button>
-      <A href="/register">Não tem uma conta? Faça o registro aqui</A>
+        <StyledLogin.Actions>
+          <Button variant="primary" onClick={handleSubmit}>
+            Entrar
+          </Button>
+
+          <StyledLogin.Footer>
+            <Link href="/register">Não tem uma conta? Criar conta</Link>
+          </StyledLogin.Footer>
+        </StyledLogin.Actions>
+      </StyledLogin.Card>
     </StyledLogin>
   );
 };
 
-const Login: Component<LoginProps> = (props) => {
+const Login: Component = () => {
   return (
     <LoginContextProvider>
       <LoginForm />

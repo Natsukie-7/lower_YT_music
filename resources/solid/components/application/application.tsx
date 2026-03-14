@@ -4,6 +4,7 @@ import { ApplicationContextProvider } from "./application.context";
 import createApplicationServer from "./application.service";
 import { createEffectOn } from "@/tools/createEffectOn";
 import Navbar from "./navbar/navbar";
+import FloatingActions from "./floatingActions/floatingActions";
 
 const Application: Component<RouteSectionProps> = (props) => {
   const navigate = useNavigate();
@@ -43,6 +44,8 @@ const Application: Component<RouteSectionProps> = (props) => {
         <ApplicationContextProvider user={user}>
           <Navbar />
           {props.children}
+
+          <FloatingActions />
         </ApplicationContextProvider>
       )}
     </Show>

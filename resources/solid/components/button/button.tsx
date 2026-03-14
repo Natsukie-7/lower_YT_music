@@ -2,11 +2,16 @@ import { Component, ComponentProps, type JSX, Show, splitProps } from "solid-js"
 import StyledButton from "./button.styled";
 import { createStore } from "solid-js/store";
 
-type ClickButtonParams = Record<"finish", () => void>;
+namespace Button {
+  export type ClickParams = Record<"finish", () => void>;
+  export type Variant = "primary" | "success" | "danger";
+}
+
 export type ClickButtonEvent = ButtonProps["onClick"];
 
 interface ButtonProps extends Omit<ComponentProps<"button">, "onClick"> {
-  onClick?: (params: ClickButtonParams) => void | Promise<void>;
+  variant?: Button.Variant;
+  onClick?: (params: Button.ClickParams) => void | Promise<void>;
 }
 
 const Button: Component<ButtonProps> = (props) => {
@@ -53,7 +58,12 @@ const Button: Component<ButtonProps> = (props) => {
   };
 
   return (
-    <StyledButton.Button {...buttonProps} disabled={localState.isLoading} onClick={onClick}>
+    <StyledButton.Button
+      {...buttonProps}
+      data-variant={props.variant}
+      disabled={localState.isLoading}
+      onClick={onClick}
+    >
       {localProps.children}
 
       <Show when={localState.isLoading}>...</Show>

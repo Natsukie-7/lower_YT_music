@@ -2,15 +2,19 @@ import { useApplication } from "@/components/application/application.context";
 import { Component } from "solid-js";
 import StyledAccount from "./account.styled";
 
-interface AccountProps {}
-
-const Account: Component<AccountProps> = (props) => {
+const Account: Component = () => {
   const [app] = useApplication();
 
   return (
     <StyledAccount>
-      <h1>Nome: {app.user.name}</h1>
-      <h1>Email: {app.user.email}</h1>
+      <StyledAccount.Card>
+        <StyledAccount.Avatar>{app.user.name.charAt(0).toUpperCase()}</StyledAccount.Avatar>
+
+        <StyledAccount.Info>
+          <StyledAccount.Name>{app.user.name}</StyledAccount.Name>
+          <StyledAccount.Email>{app.user.email}</StyledAccount.Email>
+        </StyledAccount.Info>
+      </StyledAccount.Card>
     </StyledAccount>
   );
 };

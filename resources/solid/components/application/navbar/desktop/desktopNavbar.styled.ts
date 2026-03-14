@@ -2,11 +2,12 @@ import LowerYTMusicBrandIcon from "@/components/icons/lowerYTMusicBrandIcon";
 import { A } from "@solidjs/router";
 import { Component, ComponentProps, splitProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
-import { styled } from "solid-styled-components";
+import { css, styled } from "solid-styled-components";
 
 const Navbar = styled("div")`
   display: flex;
   position: sticky;
+  top: 0;
   align-items: center;
   width: 100%;
   height: 4rem;
@@ -17,6 +18,11 @@ const Navbar = styled("div")`
 
 const NavLink = styled(A)`
   height: 100%;
+
+  &.active ${() => NavIconClass} {
+    fill: var(--white);
+    transform: scale(1.1);
+  }
 `;
 
 const Logo = styled(LowerYTMusicBrandIcon)`
@@ -32,19 +38,27 @@ const NavGroup = styled("div")`
   justify-content: flex-end;
 `;
 
+const NavIconClass = css`
+  height: 100%;
+
+  &:hover {
+    fill: var(--gray);
+  }
+`;
+
 interface NavIconProps extends ComponentProps<"svg"> {
   svg: Component<ComponentProps<"svg">>;
 }
 const NavIcon: Component<NavIconProps> = (props) => {
   const [localProps, svgProps] = splitProps(props, ["svg"]);
-  const Icon = styled(localProps.svg)`
-    height: 100%;
 
-    &:hover {
-      fill: var(--gray);
-    }
-  `;
-  return Dynamic({ ...svgProps, component: Icon });
+  return Dynamic({
+    ...svgProps,
+    component: localProps.svg,
+    get class() {
+      return NavIconClass;
+    },
+  });
 };
 
 const StyledNavbar = Object.assign(Navbar, { NavLink, NavGroup, NavIcon, Logo });
