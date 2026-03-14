@@ -10,14 +10,18 @@ export default defineConfig({
       input: ["resources/scss/index.scss", "resources/ts/main.ts"],
       refresh: true,
     }),
+
     solid(),
+
     checker({ typescript: true }),
   ],
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "resources/solid"),
     },
   },
+
   server: {
     watch: {
       ignored: ["**/storage/framework/views/**"],

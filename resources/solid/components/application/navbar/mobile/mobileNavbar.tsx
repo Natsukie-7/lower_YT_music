@@ -5,6 +5,8 @@ import StyledFloatingActions from "../../floatingActions/floatingActions.styled"
 import StyledMobileNavbar from "./mobileNavbar.styled";
 import { useNavbar } from "../navbar.context";
 import Button, { ClickButtonEvent } from "@/components/button/button";
+import { createEffectOn } from "@/tools/createEffectOn";
+import { useLocation } from "@solidjs/router";
 
 interface MobileNavbarProps {}
 
@@ -42,7 +44,9 @@ const MobileNavbar: VoidComponent<MobileNavbarProps> = (props) => {
 export default MobileNavbar;
 
 function handleOutsideClick(ref: HTMLDivElement) {
+  const location = useLocation();
   const [, { toggle }] = useNavbar();
+
   const abortController = new AbortController();
 
   document.addEventListener(
@@ -59,6 +63,14 @@ function handleOutsideClick(ref: HTMLDivElement) {
     {
       signal: abortController.signal,
     }
+  );
+
+  createEffectOn(
+    () => location.pathname,
+    (pathName) => {
+      toggle(false);
+    },
+    { defer: true }
   );
 
   onCleanup(() => {

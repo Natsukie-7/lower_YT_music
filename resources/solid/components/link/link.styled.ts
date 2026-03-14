@@ -11,6 +11,6 @@ const Instance = styled(A)`
   }
 `;
 
-const StyledLink = Object.assign(Instance);
+const StyledLink = Object.assign(Instance, {});
 
 export default StyledLink;

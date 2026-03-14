@@ -1,4 +1,4 @@
-import StyledLink from "@/components/application/link/link.styled";
+import StyledLink from "@/components/link/link.styled";
 import { styled } from "solid-styled-components";
 
 const Page = styled("main")`
@@ -48,7 +48,7 @@ const Footer = styled("div")`
 
   color: var(--gray);
 
-  ${() => StyledLink.class({})} {
+  ${() => StyledLink.class({ href: "" })} {
     color: var(--blue);
     text-decoration: none;
     font-weight: 500;

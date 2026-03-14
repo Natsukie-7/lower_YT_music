@@ -6,7 +6,7 @@ import StyledRegister from "./register.styled";
 import Button, { ClickButtonEvent } from "@/components/button/button";
 import { useNavigate } from "@solidjs/router";
 import createRegisterMutation from "./register.service";
-import Link from "@/components/application/link/link";
+import Link from "@/components/link/link";
 
 interface RegisterProps {}
 

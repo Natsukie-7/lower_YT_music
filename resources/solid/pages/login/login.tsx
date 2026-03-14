@@ -6,7 +6,7 @@ import StyledLogin from "./login.styled";
 import Button, { ClickButtonEvent } from "@/components/button/button";
 import { useNavigate } from "@solidjs/router";
 import createLoginMutation from "./login.service";
-import Link from "@/components/application/link/link";
+import Link from "@/components/link/link";
 
 const LoginForm: Component = () => {
   const navigate = useNavigate();

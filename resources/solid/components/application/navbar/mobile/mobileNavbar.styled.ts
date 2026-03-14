@@ -1,4 +1,4 @@
-import { A } from "@solidjs/router";
+import Link from "@/components/link/link";
 import { styled } from "solid-styled-components";
 
 const Menu = styled("div")`
@@ -20,7 +20,7 @@ const Menu = styled("div")`
   box-shadow: -0.25rem 0 1rem rgba(0, 0, 0, 0.08);
 `;
 
-const Item = styled(A)`
+const Item = styled(Link)`
   padding: 0.625rem 0.75rem;
 
   border-radius: 0.375rem;

@@ -43,6 +43,7 @@ const Application: Component<RouteSectionProps> = (props) => {
       {(user) => (
         <ApplicationContextProvider user={user}>
           <Navbar />
+
           {props.children}
 
           <FloatingActions />

@@ -1,10 +1,10 @@
 import { Component, ComponentProps } from "solid-js";
-import _Link from "./link.styled";
+import StyledLink from "./link.styled";
 
-type LinkProps = ComponentProps<typeof _Link>;
+type LinkProps = ComponentProps<typeof StyledLink>;
 
 const Link: Component<LinkProps> = (props) => {
-  return <_Link {...props} />;
+  return <StyledLink {...props} />;
 };
 
 export default Link;
