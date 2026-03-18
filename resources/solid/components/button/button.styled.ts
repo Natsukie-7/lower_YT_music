@@ -49,9 +49,18 @@ const Button = styled("button")`
   &[data-variant="danger"] {
     --background: var(--red);
     --background-hover: var(--red-dark);
+    --color: var(--white);
+  }
+
+  &[data-variant="danger-rounded"] {
+    --background: var(--red);
+    --background-hover: var(--red-dark);
+    --color: var(--white);
+
+    border-radius: 50%;
   }
 `;
 
-const StyledButton = { Button };
+const StyledButton = Object.assign(Button, {});
 
 export default StyledButton;

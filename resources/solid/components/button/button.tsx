@@ -2,19 +2,19 @@ import { Component, ComponentProps, type JSX, Show, splitProps } from "solid-js"
 import StyledButton from "./button.styled";
 import { createStore } from "solid-js/store";
 
-namespace Button {
+export namespace ButtonInterface {
   export type ClickParams = Record<"finish", () => void>;
-  export type Variant = "primary" | "success" | "danger";
+  export type Variant = "primary" | "success" | "danger" | "danger-rounded";
+
+  export interface Props extends Omit<ComponentProps<"button">, "onClick"> {
+    variant?: Variant;
+    onClick?: (params: ClickParams) => void | Promise<void>;
+  }
 }
 
-export type ClickButtonEvent = ButtonProps["onClick"];
+export type ClickButtonEvent = ButtonInterface.Props["onClick"];
 
-interface ButtonProps extends Omit<ComponentProps<"button">, "onClick"> {
-  variant?: Button.Variant;
-  onClick?: (params: Button.ClickParams) => void | Promise<void>;
-}
-
-const Button: Component<ButtonProps> = (props) => {
+const Button: Component<ButtonInterface.Props> = (props) => {
   const [localProps, buttonProps] = splitProps(props, ["onClick", "children"]);
 
   const [state, set] = createStore({
@@ -24,6 +24,17 @@ const Button: Component<ButtonProps> = (props) => {
   const localState = {
     get isLoading() {
       return !!state.isLoading;
+    },
+    get title() {
+      if (buttonProps.title) {
+        return buttonProps.title;
+      }
+
+      if (typeof localProps.children != "string") {
+        return;
+      }
+
+      return localProps.children;
     },
   };
 
@@ -58,16 +69,17 @@ const Button: Component<ButtonProps> = (props) => {
   };
 
   return (
-    <StyledButton.Button
+    <StyledButton
       {...buttonProps}
       data-variant={props.variant}
       disabled={localState.isLoading}
+      title={localState.title}
       onClick={onClick}
     >
       {localProps.children}
 
       <Show when={localState.isLoading}>...</Show>
-    </StyledButton.Button>
+    </StyledButton>
   );
 };
 

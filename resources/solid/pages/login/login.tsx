@@ -1,6 +1,6 @@
 import { type Component } from "solid-js";
 import { LoginContextProvider, useLoginContext } from "./login.context";
-import Input from "../../components/inputs";
+import Input from "../../components/input";
 import createSignalAdapter from "../../tools/createSignalAdapter";
 import StyledLogin from "./login.styled";
 import Button, { ClickButtonEvent } from "@/components/button/button";

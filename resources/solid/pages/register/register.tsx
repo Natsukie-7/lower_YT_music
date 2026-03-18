@@ -1,6 +1,6 @@
 import { type Component } from "solid-js";
 import { RegisterContextProvider, useRegisterContext } from "./register.context";
-import Input from "../../components/inputs";
+import Input from "../../components/input";
 import createSignalAdapter from "../../tools/createSignalAdapter";
 import StyledRegister from "./register.styled";
 import Button, { ClickButtonEvent } from "@/components/button/button";
