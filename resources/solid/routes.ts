@@ -1,36 +1,54 @@
 import { Router, type RouteDefinition } from "@solidjs/router";
-import { createComponent } from "solid-js";
-import Authorization from "./components/application/application";
-import Login from "./pages/login/login";
-import Register from "./pages/register/register";
+import { createComponent, lazy } from "solid-js";
+import Application from "./components/application/application";
 import System from "./components/system/system";
-import Home from "./pages/home/home";
+
 import Logout from "./system/logout";
-
-const publicRoutes: RouteDefinition[] = [
-  {
-    path: "/login",
-    component: Login,
-  },
-  {
-    path: "/register",
-    component: Register,
-  },
-  { path: "/logout", component: Logout },
-];
-
-const appRoutes: RouteDefinition[] = [
-  {
-    path: "",
-    component: Authorization,
-    children: [{ path: "/", component: Home }],
-  },
-];
+import { decodeDoubleB64Id } from "./tools/double64encode";
 
 const routes: RouteDefinition[] = [
-  { path: "", component: System, children: [...publicRoutes, ...appRoutes] },
+  {
+    path: "",
+    component: System,
+    children: [
+      {
+        path: "/",
+        component: Application,
+        children: [
+          {
+            path: "",
+            component: lazy(() => import("./pages/home/home")),
+          },
+          {
+            path: "/:fileId",
+            matchFilters: {
+              fileId(value) {
+                return typeof decodeDoubleB64Id(value) == "number";
+              },
+            },
+            component: lazy(() => import("./pages/content/content")),
+          },
+          { path: "/account", component: lazy(() => import("./pages/account/account")) },
+          { path: "/new", component: lazy(() => import("./pages/new/new")) },
+        ],
+      },
+      {
+        path: "/login",
+        component: lazy(() => import("./pages/login/login")),
+      },
+      {
+        path: "/register",
+        component: lazy(() => import("./pages/register/register")),
+      },
+      { path: "/logout", component: Logout },
+    ],
+  },
 ];
 
 export default function solidJsRouter() {
-  return createComponent(Router, { children: routes });
+  return createComponent(Router, {
+    get children() {
+      return routes;
+    },
+  });
 }

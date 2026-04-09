@@ -19,8 +19,8 @@ const PasswordComponent: Component<PasswordProps> = (props) => {
   const [, , Config] = useInputPassword();
 
   return (
-    <StyledBasicInput.InputWrapper>
+    <StyledBasicInput.Wrapper>
       <BasicInput {...props} regex={/[^\w@.+-]/g} type={Config.inputType} />
-    </StyledBasicInput.InputWrapper>
+    </StyledBasicInput.Wrapper>
   );
 };

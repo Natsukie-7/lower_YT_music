@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use App\Models\File as FileModel;
 
 /**
  * @property int $id
@@ -22,4 +23,14 @@ class User extends Model
     public $timestamps = true;
 
     protected $hidden = ['password'];
+
+    public function files()
+    {
+        return $this->belongsToMany(
+            FileModel::class,
+            'files_users',
+            'user_id',
+            'file_id'
+        );
+    }
 }

@@ -42,6 +42,7 @@ class Jwt
 
         $jwt = FirebaseJWT::encode($payload, $this->secret, 'HS256');
 
+        AutorizationModel::where('user_id', $user->id)->delete();
         AutorizationModel::create([
             'user_id' => $user->id,
             'token' => $jwt,
