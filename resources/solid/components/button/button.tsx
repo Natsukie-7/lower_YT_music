@@ -4,7 +4,7 @@ import { createStore } from "solid-js/store";
 
 export namespace ButtonInterface {
   export type ClickParams = Record<"finish", () => void>;
-  export type Variant = "primary" | "success" | "danger" | "danger-rounded";
+  export type Variant = "primary" | "success" | "danger" | "danger-rounded" | "none";
 
   export interface Props extends Omit<ComponentProps<"button">, "onClick"> {
     variant?: Variant;

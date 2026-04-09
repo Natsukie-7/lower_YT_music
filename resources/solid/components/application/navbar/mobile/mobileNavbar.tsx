@@ -21,8 +21,24 @@ const MobileNavbar: VoidComponent<MobileNavbarProps> = (props) => {
   return (
     <>
       <Portal mount={app.floatingActionsRef}>
-        <Button onClick={handleClick}>
-          <StyledFloatingActions.Item>-</StyledFloatingActions.Item>
+        <Button variant="none" onClick={handleClick}>
+          <StyledFloatingActions.Item>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="6" height="16" rx="2"></rect>
+              <path d="M10 12h10"></path>
+              <path d="M16 8l4 4-4 4"></path>
+            </svg>
+          </StyledFloatingActions.Item>
         </Button>
       </Portal>
 

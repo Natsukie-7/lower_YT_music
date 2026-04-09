@@ -2,6 +2,9 @@ import { styled } from "solid-styled-components";
 
 const FloatingActions = styled("div")`
   position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   right: 1rem;
   bottom: 1rem;
 `;

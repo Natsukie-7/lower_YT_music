@@ -29,4 +29,34 @@ class File extends Model
             'user_id'
         );
     }
+
+    public function toArray(): array
+    {
+        $array = parent::toArray();
+
+        // pega o primeiro usuário (criador)
+        $array['user'] = $this->users->first();
+
+        // remove o array de users
+        unset($array['users']);
+
+        return $this->convertKeysToCamelCase($array);
+    }
+    
+    protected function convertKeysToCamelCase(array $array): array
+    {
+        $result = [];
+
+        foreach ($array as $key => $value) {
+            $camelKey = lcfirst(str_replace(' ', '', ucwords(str_replace('_', ' ', $key))));
+
+            if (is_array($value)) {
+                $result[$camelKey] = $this->convertKeysToCamelCase($value);
+            } else {
+                $result[$camelKey] = $value;
+            }
+        }
+
+        return $result;
+    }
 }

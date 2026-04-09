@@ -17,6 +17,11 @@ Route::prefix('/api')->middleware('authorization')->group(function () {
     Route::get('/revoke', [Authorization::class, 'revoke']);
 
     Route::prefix('/files')->group(function () {
+        Route::get('/', [Files::class, 'getFilesList']);
         Route::post('/', [Files::class, 'AddFile']);
+
+        Route::get('/{id}/', [Files::class, 'fetchFile']);
+        Route::put('/{id}/', [Files::class, 'updateFile']);
+        Route::delete('/{id}/', [Files::class, 'deleteFile']);
     });
 });

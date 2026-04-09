@@ -4,6 +4,7 @@ import Application from "./components/application/application";
 import System from "./components/system/system";
 
 import Logout from "./system/logout";
+import { decodeDoubleB64Id } from "./tools/double64encode";
 
 const routes: RouteDefinition[] = [
   {
@@ -14,7 +15,19 @@ const routes: RouteDefinition[] = [
         path: "/",
         component: Application,
         children: [
-          { path: "", component: lazy(() => import("./pages/home/home")) },
+          {
+            path: "",
+            component: lazy(() => import("./pages/home/home")),
+          },
+          {
+            path: "/:fileId",
+            matchFilters: {
+              fileId(value) {
+                return typeof decodeDoubleB64Id(value) == "number";
+              },
+            },
+            component: lazy(() => import("./pages/content/content")),
+          },
           { path: "/account", component: lazy(() => import("./pages/account/account")) },
           { path: "/new", component: lazy(() => import("./pages/new/new")) },
         ],

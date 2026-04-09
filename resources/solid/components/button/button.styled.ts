@@ -35,6 +35,13 @@ const Button = styled("button")`
     cursor: not-allowed;
   }
 
+  &[data-variant="none"] {
+    --background: unset;
+    --background-hover: unset;
+    --color: unset;
+    padding: unset;
+  }
+
   &[data-variant="primary"] {
     --background: var(--blue);
     --background-hover: var(--blue-dark);

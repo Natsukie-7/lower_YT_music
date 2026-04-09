@@ -3,9 +3,21 @@ import { useMutation } from "@tanstack/solid-query";
 import { NewInterface } from "./new";
 import convertFileToBase64 from "@/tools/convertFileToBase64";
 
+type FileResponse = {
+  data: {
+    file: {
+      description: string;
+      id: number;
+      mime_type: string;
+      src: string;
+      title: string;
+    };
+  };
+};
+
 export default function createNewFileMutation() {
   return useMutation(() => ({
-    mutationFn: async function (formParams: NewInterface.SubmitForm) {
+    mutationFn: async (formParams: NewInterface.SubmitForm) => {
       const { file, ...others } = formParams;
 
       const encodedFile = await convertFileToBase64(file);
@@ -15,9 +27,9 @@ export default function createNewFileMutation() {
         file: encodedFile,
       };
 
-      const respose = await api.post<{ data: unknown }>("/files/", postParams);
+      const { data } = await api.post<FileResponse>("/files/", postParams);
 
-      console.log(respose);
+      return data.data.file;
     },
   }));
 }

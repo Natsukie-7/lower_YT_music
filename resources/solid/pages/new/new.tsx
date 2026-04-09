@@ -10,6 +10,8 @@ import createSignalAdapter from "@/tools/createSignalAdapter";
 import ValidateNewForm from "./new.validation";
 import { WarningSwal } from "@/tools/Swal";
 import createNewFileMutation from "./new.service";
+import { useNavigate } from "@solidjs/router";
+import { encodeDoubleB64Id } from "@/tools/double64encode";
 
 export namespace NewInterface {
   export interface Props {}
@@ -27,6 +29,7 @@ export namespace NewInterface {
 }
 
 const _New: Component<NewInterface.Props> = (props) => {
+  const navigate = useNavigate();
   const [fileSelectorState] = useFileSelector();
 
   const submitFileMutation = createNewFileMutation();
@@ -71,7 +74,9 @@ const _New: Component<NewInterface.Props> = (props) => {
       return;
     }
 
-    await submitFileMutation.mutateAsync(form as NewInterface.SubmitForm);
+    const file = await submitFileMutation.mutateAsync(form as NewInterface.SubmitForm);
+
+    navigate(`/${encodeDoubleB64Id(file.id)}`);
   };
 
   return (
